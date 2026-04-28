@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./styles/login.css";
+import "../styles/casino.css";
 import { loginUser } from "../services/casinoApi";
 
 export default function Login({ setUsuario }) {
