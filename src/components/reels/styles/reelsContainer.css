@@ -1,0 +1,331 @@
+/* components/reels/styles/reelsContainer.css */
+
+/* ========================================
+   CONTENEDORES PRINCIPALES
+======================================== */
+.reels-wrapper {
+  position: relative;
+  width: 632px;
+  height: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+}
+
+.reels-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.reels-container {
+  display: flex;
+  width: 100%;
+  height: 500px;
+  background: #050505;
+  border: 4px solid #333;
+  outline: 1px solid rgba(0, 242, 255, 0.3);
+  gap: 5px;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  position: relative;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+/* ========================================
+   CARRETE INDIVIDUAL
+======================================== */
+.reel {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  margin: 0 4px;
+  position: relative;
+  width: 120px;
+  height: 500px;
+  overflow: hidden;
+  box-shadow: inset 5px 5px 15px #000, inset -5px -5px 15px #000, 5px 5px 10px rgba(0, 0, 0, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.reel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0) 20%,
+    rgba(0, 0, 0, 0) 80%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Efecto especial para carrete en anticipación */
+.carrete-anticipacion {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 242, 255, 0.4);
+  box-shadow: inset 0 0 10px rgba(0, 242, 255, 0.1);
+  color: #00f2ff;
+  text-shadow: 0 0 5px rgba(0, 242, 255, 0.5);
+  border-radius: 8px;
+}
+
+/* ========================================
+   REEL STRIP (CINTA DE SÍMBOLOS)
+======================================== */
+/* ========================================
+   ANIMACIÓN DE PARADA SUAVE
+======================================== */
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.reel-strip.is-spinning {
+  /* Animada por JS con requestAnimationFrame */
+}
+
+.reel-strip.is-stopped {
+  transition: transform 0.25s cubic-bezier(0.34, 3, 0.64, 1);
+}
+
+/* Cuando el carrete está asentándose (después del bounce) */
+.reel-strip.settling {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* ========================================
+   SÍMBOLOS
+======================================== */
+.symbol-slot {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.symbol-image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+}
+
+/* ========================================
+   GANADOR (GREEN)
+======================================== */
+.symbol-slot.is-winner {
+  box-shadow: 0 0 8px orange;
+  border: 1px solid orange;
+  z-index: 12;
+}
+
+.symbol-slot.is-winner .symbol-image {
+  animation: winner-pop 0.6s infinite alternate cubic-bezier(0.36, 0, 0.66, -0.56);
+  filter: drop-shadow(0 0 15px rgba(0, 255, 0, 0.7)) brightness(1.2);
+  z-index: 15;
+}
+
+.symbol-glow-extra {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(0, 255, 0, 0.4) 0%, transparent 70%);
+  animation: pulse-light 0.4s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes winner-pop {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2) rotate(5deg); }
+}
+
+@keyframes pulse-light {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+
+/* ========================================
+   NEAR WIN (CASI GANA - ORANGE)
+======================================== */
+.symbol-image.is-near {
+  z-index: 20;
+  filter: drop-shadow(0 0 15px orange) brightness(1.4);
+  animation: pulse-near 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-near {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* ========================================
+   SMALL WIN (AMARILLO)
+======================================== */
+.symbol-slot.is-small-win {
+  box-shadow: 0 0 10px yellow;
+  border: 1px solid gold;
+  animation: pulse-small 0.6s infinite alternate;
+  z-index: 10;
+}
+
+.symbol-slot.is-small-win .symbol-image {
+  animation: smallWinPop 0.6s infinite alternate ease-in-out;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.7)) brightness(1.1);
+}
+
+.symbol-glow-small {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+  animation: pulse-small 0.5s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes smallWinPop {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1) rotate(2deg); }
+}
+
+@keyframes pulse-small {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* ========================================
+   BIG WIN (CYAN)
+======================================== */
+.symbol-slot.is-big-win {
+  box-shadow: 0 0 14px cyan;
+  border: 1px solid gold;
+  animation: pulse-big 0.6s infinite alternate;
+  z-index: 15;
+}
+
+.symbol-slot.is-big-win .symbol-image {
+  animation: bigWinPop 0.8s infinite alternate;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)) brightness(1.3);
+}
+
+.symbol-glow-big {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+  animation: pulse-big 0.5s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes bigWinPop {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.3) rotate(5deg); }
+}
+
+@keyframes pulse-big {
+  0% { opacity: 0.3; transform: scale(1); }
+  100% { opacity: 0.9; transform: scale(1.25); }
+}
+
+/* ========================================
+   JACKPOT (ORO Y FUEGO)
+======================================== */
+.symbol-slot.is-jackpot {
+  box-shadow: 0 0 20px gold, 0 0 25px orange;
+  animation: jackpotGlow 1s infinite alternate;
+  z-index: 20;
+}
+
+@keyframes jackpotGlow {
+  0% { transform: scale(1); filter: brightness(1.2); }
+  50% { transform: scale(1.2); filter: brightness(1.6); }
+  100% { transform: scale(1); filter: brightness(1.2); }
+}
+
+/* ========================================
+   LÍNEAS GANADORAS
+======================================== */
+.slot-lines-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 632px;
+  height: 500px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.line-winner {
+  stroke: #00ff00;
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 15;
+  filter: drop-shadow(0 0 8px #00ff00);
+  animation: lineRun 1s linear infinite;
+}
+
+.line-preview {
+  stroke: rgba(0, 255, 0, 0.671);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 1 1;
+}
+
+@keyframes lineRun {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+  .reels-wrapper,
+  .reels-container {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .reel {
+    width: 60px;
+    height: 300px;
+  }
+
+  .symbol-slot {
+    height: 60px;
+  }
+
+  .symbol-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .slot-lines-svg {
+    width: 100%;
+    height: auto;
+  }
+}
