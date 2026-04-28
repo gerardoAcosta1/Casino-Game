@@ -4,7 +4,7 @@ import { useSlotMachine } from "../assets/hooks/useSlotMachine";
 import ReelsContainer from "../components/reels/ReelsContainer";
 import SpinButton from "../components/reels/SpinButton";
 import DealerChat from "../components/dealer/DealerChat";
-import "../styles/casino.css";
+import "../pages/styles/casino.css";
 import { SYMBOLS, PAYTABLE } from "../utils/slotConfig";
 import imagen3 from "../assets/symbols/bitcoin.gif";
 
